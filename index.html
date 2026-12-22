@@ -1,0 +1,179 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>주간 업무 실적 · Office Rally</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px Arial,"Malgun Gothic",sans-serif;color:#192f2b;background:#fff;min-width:820px}header,nav,.bar,footer,.row,.form{display:flex;align-items:center;gap:16px}header{background:#126244;color:#fff;padding:0 22px;height:49px}header strong{letter-spacing:1px;font-size:16px}header svg{width:25px}small,.muted{font-size:13px;color:#627370}header small{color:#d2e5dc}i{flex:1}nav{padding:0 24px;border-bottom:1px solid #cbd4d1;gap:26px;background:#f6f8f7;font-size:14px;height:41px}nav b{border-bottom:3px solid #10754f;line-height:37px}.form{height:35px;padding-left:15px;border-bottom:1px solid #ccd6d3;font:14px Consolas,monospace}.form em{color:#64766e;border-inline:1px solid #ccd6d3;padding:2px 16px}#cols,#nums{background:#f3f6f5;color:#566761;font-size:13px;text-align:center;display:flex;overflow:hidden}#cols span{min-width:84px;border-right:1px solid #d6dfdb}#cols span:first-child{min-width:39px}#cols{line-height:25px;border-bottom:1px solid #ccd6d3}#nums{position:absolute;flex-direction:column;left:0;width:39px;height:100%;border-right:1px solid #ccd6d3}#nums span{line-height:27px;border-bottom:1px solid #dbe3e0}main{position:relative;background:linear-gradient(#e4ebe8 1px,transparent 1px),linear-gradient(90deg,#e4ebe8 1px,transparent 1px);background-size:84px 28px;background-position:38px -1px;padding:27px 3% 35px calc(3% + 38px);min-height:calc(100vh - 208px)}article{margin:auto;max-width:1390px;display:grid;grid-template-columns:minmax(0,1fr) clamp(255px,23vw,335px);gap:20px;align-items:start}section,aside{background:white;border:1px solid #b9cac3;box-shadow:0 3px 9px #173e3010}section{padding:20px 24px}h1{font-size:22px;margin:0;letter-spacing:-1px}.tag{font-size:13px;border:1px solid #bdd4c8;background:#eff8f3;color:#146343;padding:5px 9px;font-weight:bold}canvas{display:block;width:100%;margin:14px 0 9px;outline:none}.row{justify-content:center;gap:10px}.score{font:bold 29px Consolas,monospace;margin:0 8px;color:#244035}.left{color:#08795a}.right{color:#c2531e}.keys{flex-wrap:wrap;border-top:1px solid #dce4e1;padding-top:15px;gap:10px 20px;font-size:14px}kbd{background:#f7f9f8;border:1px solid #bdcac5;box-shadow:0 2px #d9e3df;border-radius:4px;padding:3px 7px;font:bold 13px Arial}aside h2{font-size:16px;margin:0;background:#e3efe9;border-bottom:1px solid #b9cac3;padding:12px 16px;color:#19583f}.box{padding:16px}button,input{font:inherit;padding:10px;border:1px solid #acbeb6;background:white;border-radius:4px;width:100%;color:inherit}button{font-weight:bold;cursor:pointer}button:hover{background:#eff7f3}button.primary{background:#10714d;color:white;border-color:#10714d}button.primary:hover{background:#095939}button:disabled{opacity:.55;cursor:wait}input{margin:7px 0 10px}button+button{margin-top:8px}#info{margin-top:12px;font-size:14px;line-height:1.55;color:#405e52}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid #d6dfdb;text-align:center;padding:9px 4px;width:28%}td:first-child,th:first-child{text-align:left;padding-left:13px;width:44%}th{background:#f5f8f6}aside{margin-bottom:16px}footer{background:#f1f5f3;border-top:1px solid #cbd8d2;height:43px;padding:0 24px;font-size:14px}footer b{background:#fff;border-bottom:3px solid #127454;line-height:38px;padding:0 20px;color:#146343}.note{font-size:14px;line-height:1.6;margin:14px 0 0;text-align:center;color:#526961}#log{font-size:14px;padding:10px 14px;color:#4d615a}#sound{width:auto;padding:4px 9px;font-size:13px} [hidden]{display:none!important}
+@media(max-height:800px){main{padding-top:14px;padding-bottom:14px}section{padding:13px 16px}canvas{max-height:48vh;object-fit:contain;margin:5px auto}.box{padding:12px}td,th{padding:6px}aside{margin-bottom:10px}.note{margin-top:9px}}
+</style>
+<header><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M2 3H22V21H2Z M2 9H22 M2 15H22 M9 3V21"/></svg><strong>OFFICE RALLY</strong><small>│</small> 주간 업무 실적.xlsx <i></i><small id="status">연결 대기</small></header>
+<nav><b>홈</b>삽입<span>수식</span>데이터<span>검토</span>보기<i></i><button id="sound">효과음 켜기</button></nav>
+<div class="form"> B3　⌄ <em>ƒx</em><span id="formula">=MATCH("기획팀", "영업팀", 5)</span></div><div id=cols></div>
+<main><div id=nums></div><article><section><div class=bar><h1>팀별 실적 추이</h1><i></i><span class=tag id=mode>족구 · 5점 선승</span></div>
+<div class=row style="margin-top:12px"><b class=left id=n0>기획팀</b><span class=score id=score>0 : 0</span><b class=right id=n1>영업팀</b></div>
+<canvas id=c width=1800 height=860 aria-label="족구 경기장"></canvas>
+<div class="row keys"><span><kbd>←</kbd> <kbd>→</kbd> 이동</span><span><kbd>↑</kbd> 점프</span><span><kbd>Space</kbd> 서브 · 킥</span><span><kbd>↓</kbd> 띄우기</span></div>
+<p class=note>한쪽 코트에서 바운드 1번 · 터치 3번까지 허용해. 점프해서 높은 공을 차면 스파이크!</p></section>
+<div><aside><h2>대결 설정</h2><div class=box><div id=lobby><label>닉네임<input maxlength=10 id=nick placeholder="최대 10자" autocomplete=off></label><button id=host class=primary>친구 대결방 만들기</button><button id=enter>초대 코드로 입장</button><div id=codebox hidden><input aria-label="초대 코드" placeholder="친구에게 받은 코드" id=code><button id=go class=primary>입장하기</button></div><button style="margin-top:8px" id=practice>혼자 연습하기</button></div><div id=room hidden><div id=invite hidden><label><span id=linkname>친구 초대 링크</span><input readonly id=url></label><button class=primary id=copy>링크 복사</button></div><button id=again class=primary hidden>한 판 더</button><button id=leave style="margin-top:8px">나가기</button></div><div id=info role=status>방을 만든 뒤 초대 링크를 친구에게 보내줘.</div></div></aside>
+<aside><h2>경기 집계</h2><table><tr><th>항목</th><th class=left>기획팀</th><th class=right>영업팀</th></tr><tbody id=stats></tbody></table><div id=log>현재 랠리　0회</div></aside></div></article></main>
+<footer>‹　› <b>주간 실적</b> <span id=foot>준비</span><i></i>Office Rally　│　100%</footer>
+<script>const $=id=>document.getElementById(id),ctx=$('c').getContext('2d'),g=363,colors=['#008463','#e66628'],dark=['#075341','#9d391e']
+ctx.scale(2,2)
+for(let i=0;i<27;i++)$('cols').innerHTML+='<span>'+(i?String.fromCharCode(64+i):'　')+'</span>'
+for(let i=1;i<65;i++)$('nums').innerHTML+='<span>'+i+'</span>'
+let S,role='idle',me=0,buttons=[{},{}],peer,conn,started=false,ac,muted=true,names=['기획팀','영업팀'],retry=0,token=0,last=0,remote=0,signal=0
+let arg=location.hash.slice(1),join=/^or-[a-f0-9]{12}$/.test(arg)
+const fileMode=location.protocol==='file:'
+if(fileMode){
+$('linkname').textContent='친구 초대 코드';$('copy').textContent='코드 복사'
+$('info').textContent='친구와 같은 파일을 열고 12자리 코드를 공유해 줘. 온라인 대결은 인터넷 연결이 필요해.'
+}
+$('enter').onclick=()=>{$('codebox').hidden=!$('codebox').hidden;$('code').focus()}
+$('go').onclick=()=>{
+let s=$('code').value.trim().split('#').pop().toLowerCase();if(/^[a-f0-9]{12}$/.test(s))s='or-'+s
+if(!/^or-[a-f0-9]{12}$/.test(s))return info('초대 코드를 다시 확인해 줘.')
+arg=s;join=true;$('host').textContent='초대받은 방 입장';$('host').onclick()
+}
+if(join){$('host').textContent='초대받은 방 입장';$('info').textContent='친구가 기다리는 방이야. 입장하면 오른쪽에서 시작해.'}
+$('sound').onclick=()=>{ac??=new AudioContext;ac.resume();muted=!muted;$('sound').textContent=muted?'효과음 켜기':'효과음 끄기';tone(550)}
+function tone(f){if(muted)return;let o=ac.createOscillator(),v=ac.createGain();o.frequency.value=f;o.connect(v);v.connect(ac.destination);v.gain.value=.08;v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.14);o.start();o.stop(ac.currentTime+.15)}
+function reset(){S={scores:[0,0],hits:[0,0],smash:[0,0],wins:S?.wins||[0,0],ev:0};serve(0)}
+function serve(i){S.p=[180,720].map(x=>({x,h:0,v:0,k:0,run:0}));S.b={x:i?673:227,y:g-70,v:0,u:0};Object.assign(S,{server:i,side:i,bounce:0,count:0,rally:0,phase:'serve',time:0,cool:0});buttons=[{},{}]}
+reset()
+function point(i,why){S.scores[i]++;S.phase=S.scores[i]>=5?'over':'point';if(S.phase==='over')S.wins[i]++;S.time=0;S.reason=why;S.server=i;S.ev++;tone(720)}
+function step(d){
+let {p,b,side,server}=S
+S.time+=d
+if(S.phase==='point'){if(S.time>1.35)serve(server);return}
+if(S.phase==='over')return
+if(role==='cpu'){
+let a=buttons[1],t=S.phase==='serve'?720:b.x>425?Math.min(870,b.x+b.u*.11+25):700
+a.l=t<p[1].x-13;a.r=t>p[1].x+13
+if(S.phase==='serve'&&server===1&&S.time>1)a.k=.1
+if(b.x>462&&Math.abs(b.x-p[1].x)<58&&b.y>252&&S.cool<=0)a.k=.1
+if(b.x>505&&b.y<248&&b.y>150&&b.v>0&&Math.abs(b.x-p[1].x)<80)a.j=.08
+}
+S.cool-=d
+for(let i=0;i<2;i++){
+let a=buttons[i],q=p[i],dir=i?-1:1,v=Number(!!a.r)-Number(!!a.l)
+q.x=Math.max(i?490:36,Math.min(i?864:410,q.x+v*305*d));q.run=v?q.run+14*d:0
+if(a.j>0&&!q.h){q.v=510;a.j=0}
+q.v-=1220*d;q.h=Math.max(0,q.h+q.v*d);q.k=Math.max(0,q.k-d)
+let first=S.phase==='serve'
+if(first&&server===i){b.x=q.x+dir*47;b.y=g-q.h-70}
+if((a.k>0||a.up>0)&&S.cool<=0&&side===i&&Math.abs(q.x-b.x)<76&&Math.abs(g-q.h-60-b.y)<76){
+let lift=a.up>0&&!first,sm=!first&&!lift&&q.h>43&&b.y<225
+if(++S.count>3)return point(1-i,'터치 초과')
+S.phase='live';q.k=.24;S.hits[i]++;S.rally++;S.ev++;tone(sm?520:340);S.cool=.24;a.k=a.up=0
+b.y=Math.min(320,b.y);let target=lift?q.x+dir*18:(i?185:715)+v*115
+let T=lift?.96:sm?.71:1.24
+if(!lift&&Math.abs(b.x-450)<150&&b.y>230)T=1.48
+b.u=(target-b.x)/T;b.v=(g-13-b.y)/T-450*T
+if(sm)S.smash[i]++
+}
+for(let k of ['k','up','j'])a[k]=(a[k]||0)-d
+}
+if(S.phase!=='live')return
+let prev=b.x;b.x+=b.u*d;b.y+=b.v*d+450*d*d;b.v+=900*d
+if(Math.abs(b.x-450)<16&&b.y>g-108){b.x=side?467:433;b.u*=-.43;if(b.y<g-95)b.v=-135}
+if((prev<450)!==(b.x<450)){S.side=b.x<450?0:1;S.count=S.bounce=0}
+if(b.x<13||b.x>887)return point(S.bounce?1-S.side:S.side,'아웃')
+if(b.y>=g-13&&b.v>0){if(++S.bounce>1)return point(1-S.side,'두 번 바운드');b.y=g-13;b.v*=-.69;b.u*=.48;tone(180)}
+}
+const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)},line=(x,y,u,v,c,w=2)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke()},label=(s,x,y,c,size=16)=>{ctx.fillStyle=c;ctx.font='bold '+size+'px Arial, sans-serif';ctx.textAlign='center';ctx.fillText(s,x,y)}
+function player(q,i){
+let {x,h,k,run}=q
+ctx.save();ctx.translate(Math.round(x),g);ctx.scale(i?-1:1,1)
+rect(-29,-3,58,5,'#bbd6cd');ctx.translate(0,-Math.round(h))
+let skin='#ffc090',ink='#1a3240',s=Math.round(Math.sin(run)*10)
+for(let j of [-1,1]){
+let a=j===1&&k>0,xx=a?45:j*(11+s),yy=a?-50:h&&j===-1?-16:-6
+line(j*8,-33,xx,yy,ink,12);rect(xx-6,yy-4,20,9,ink);rect(xx-6,yy+4,20,3,'white')
+}
+rect(-20,-69,40,38,dark[i]);rect(-20,-69,40,30,colors[i]);rect(-7,-68,14,6,'white');rect(-3,-63,6,16,'#ffe69d')
+for(let j of [-1,1]){let yy=j===1&&k>0?-75:-41+j*s;line(17*j,-62,28*j,yy,colors[i],11);rect(28*j-6,yy-4,12,11,skin)}
+rect(-24,-111,48,39,ink);rect(-19,-102,42,32,skin);rect(-14,-73,32,6,skin);rect(-25,-109,16,26,ink);rect(-23,-116,39,14,ink);rect(-15,-120,21,6,ink);rect(8,-111,19,12,ink)
+rect(-24,-92,8,10,skin);rect(1,-94,5,8,ink);rect(16,-94,5,8,ink);rect(9,-79,9,3,ink);rect(-8,-85,7,4,'#f29177')
+if(i){rect(-24,-104,49,6,'#ffefc6')}else{rect(-2,-96,11,11,'#fff');rect(14,-96,11,11,'#fff');rect(3,-94,4,8,ink);rect(18,-94,4,8,ink);line(-12,-97,26,-97,ink,3)}
+ctx.restore()
+label(role!=='idle'&&i===me?'▼ 나':names[i],x,g-h-135,dark[i],15)
+}
+let trail=[],lastEv=0
+function draw(){
+rect(0,0,900,430,'#f8fcfa')
+for(let j=0;j<=900;j+=60)rect(j,0,1,363,'#deebe5')
+for(let j=3;j<=363;j+=45)rect(0,j,900,1,'#dceae3')
+for(let j=0;j<24;j++){let h=25+(j*41)%64;rect(j*39,363-h,35,h,'#e5f0ec');for(let k=0;k<3;k++)rect(j*39+6+k*9,372-h,5,8,'#f9fcfa')}
+rect(0,g,900,67,'#eaf4ee');rect(0,g,900,4,'#4a7966')
+for(let i=0;i<2;i++){rect(15+450*i,382,420,6,'#cdded7');rect(15+450*i,382,84*S.scores[i],6,colors[i]);for(let j=0;j<5;j++)label('Q'+(j+1),57+450*i+j*84,412,'#607a70',13)}
+rect(444,266,12,97,'#345568');rect(439,262,22,8,'#f6b735')
+for(let j=0;j<6;j++)rect(445,279+j*14,10,4,'#a4bdc4')
+S.p.forEach(player)
+let {x,y}=S.b
+if(S.phase==='live'){trail.push([x,y]);if(trail.length>13)trail.shift()}else trail=[]
+trail.forEach(([a,b],i)=>rect(a-3,b-3,6,6,'rgba(243,151,37,'+i/16+')'))
+ctx.save();ctx.translate(x,y);ctx.rotate(x/23);ctx.beginPath();ctx.arc(0,0,14,0,7);ctx.fillStyle='white';ctx.fill();ctx.strokeStyle='#19374a';ctx.lineWidth=3;ctx.stroke();rect(-5,-5,10,10,'#19374a');for(let i=0;i<4;i++){ctx.rotate(Math.PI/2);rect(-4,9,8,4,'#19374a')}ctx.restore()
+let text=role==='idle'?'대결방 만들기 또는 혼자 연습':!started?'친구 연결 대기 중':S.phase==='over'?names[S.server]+' 승리!':S.phase==='point'?S.reason+' · '+names[S.server]+' 득점':S.phase==='serve'?(me===S.server?'Space 키로 서브':names[S.server]+' 서브'):''
+if(text){let w=Math.max(192,text.length*17+32);rect(450-w/2,53,w,44,'#173f35');label(text,450,81,'white',18)}
+if(lastEv!==S.ev&&me)tone(350);lastEv=S.ev
+let key=JSON.stringify([S.scores,S.hits,S.smash,S.wins,S.rally,names,role,S.phase])
+if(key!==last){last=key;$('score').textContent=S.scores.join(' : ');names.forEach((n,i)=>$('n'+i).textContent=n)
+$('stats').innerHTML=['득점','터치','스파이크','승리'].map((n,i)=>'<tr><td>'+n+'</td>'+[S.scores,S.hits,S.smash,S.wins][i].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')
+$('log').textContent='현재 랠리　'+S.rally+'회';$('again').hidden=S.phase!=='over';$('foot').textContent=started?(S.phase==='over'?'경기 종료 · ':'경기 중 · ')+(me?'영업팀':'기획팀'): '준비'}
+}
+
+function info(s){$('info').textContent=s}
+function active(r){role=r;me=+(r==='guest');$('room').hidden=r==='idle';$('lobby').hidden=r!=='idle';$('invite').hidden=true;$('status').textContent={idle:'연결 대기',cpu:'연습 모드',guest:'연결 중',host:'방 개설 중'}[r];$('mode').textContent=r==='cpu'?'연습 · 5점 선승':'족구 · 5점 선승';document.activeElement.blur()}
+function stop(msg){token++;retry=0;started=false;join=false;arg='';$('host').textContent='친구 대결방 만들기';let p=peer;peer=conn=null;p?.destroy();active('idle');names=['기획팀','영업팀'];S=null;reset();info(msg)}
+$('leave').onclick=()=>{location.reload()}
+$('practice').onclick=()=>{active('cpu');names=[nickname('기획팀'),'CPU'];started=true;info('왼쪽이 내 팀이야. 공이 가까워지면 Space를 눌러봐.')}
+function nickname(defaultName){return $('nick').value.trim().slice(0,10)||defaultName}
+function send(data){if(conn?.open)conn.send(data)}
+function rematch(i){retry|=1<<i;if(role==='cpu'||retry===3){retry=0;reset();info('새 경기 시작!')}else if(!i)info('상대의 재경기 동의를 기다리고 있어.')}
+$('again').onclick=()=>{document.activeElement.blur();if(me){send({again:1});info('상대의 재경기 동의를 기다리고 있어.')}else rematch(0)}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('url').value);info('복사했어. 친구에게 링크를 보내고 이 탭을 열어 둬.')}catch{$('url').select();info('Ctrl+C로 복사해서 친구에게 보내줘.');return}document.activeElement.blur()}
+$('host').onclick=()=>{
+if(!window.Peer)return info('연결 모듈을 불러오지 못했어. 네트워크를 확인하고 새로고침해 줘.')
+let id='or-'+crypto.randomUUID().replaceAll('-','').slice(0,12),t=++token
+active(join?'guest':'host');info('대결 서버에 연결 중…')
+let fail=()=>{if(t===token)stop('연결이 끊겼거나 방에 들어갈 수 없어. 둘 다 새 방 링크로 다시 시도해 줘.')}
+setTimeout(()=>{if(t===token&&!started&&$('invite').hidden)fail()},20000)
+let p=peer=new Peer(id,{secure:true})
+p.on('error',e=>{if(!started&&e.type!=='peer-unavailable')fail();else if(e.type==='peer-unavailable'&&!started&&t===token)stop('방을 찾을 수 없어. 방장이 탭을 열어 뒀는지, 코드가 맞는지 확인해 줘.')})
+p.on('disconnected',()=>{if(t===token&&!started)fail()})
+p.on('open',()=>{
+if(t!==token)return
+if(join)return wire(p.connect(arg,{reliable:true,serialization:'json'}))
+$('invite').hidden=false;$('url').value=fileMode?id.slice(3):location.href.split('#')[0]+'#'+id;$('status').textContent='친구 대기 중';info('복사해서 친구에게 보내고 이 탭을 열어 둬.')
+})
+p.on('connection',c=>{if(join||conn){c.on('open',()=>c.close());return}wire(c)})
+function wire(c){
+conn=c;setTimeout(()=>{if(conn===c&&!started)fail()},20000);c.on('close',fail);c.on('error',fail)
+c.on('open',()=>{if(t!==token)return;remote=performance.now();send({name:nickname(me?'영업팀':'기획팀')})})
+c.on('data',a=>{
+if(t!==token||!a)return
+remote=performance.now()
+if(typeof a.name==='string'&&!started){
+names[me]=nickname(me?'영업팀':'기획팀');names[1-me]=a.name.slice(0,10);started=true;$('invite').hidden=true;$('status').textContent='1:1 연결됨';info(me?'오른쪽이 내 팀이야. 상대가 서브하면 받아쳐!':'왼쪽이 내 팀이야. Space로 서브해 봐.')
+}
+if(!started)return
+if(me&&a.state?.p?.length===2){if(S.phase==='over'&&a.state.phase!=='over')info('새 경기 시작!');S=a.state}
+if(!me){if(a.again&&S.phase==='over')rematch(1);if(a.move){buttons[1].l=!!a.move.l;buttons[1].r=!!a.move.r}if(['k','j','up'].includes(a.tap))buttons[1][a.tap]=.2}
+})
+}
+}
+function key(e,down){
+if(!started||(e.target.tagName==='INPUT'&&!e.target.readOnly)||e.ctrlKey||e.altKey||e.metaKey)return
+let k={ArrowLeft:'l',ArrowRight:'r',KeyA:'l',KeyD:'r',ArrowUp:'j',KeyW:'j',Space:'k',ArrowDown:'up',KeyS:'up'}[e.code]
+if(!k)return;e.preventDefault();if(e.repeat)return
+if(k==='r'||k==='l'){buttons[me][k]=down;if(me)send({move:buttons[me]})}
+else if(down){if(me)send({tap:k});else buttons[0][k]=.2}
+}
+onkeydown=e=>key(e,true);onkeyup=e=>key(e,false);onblur=()=>{buttons[me]={};if(me)send({move:{}})}
+let prev=performance.now()
+function frame(now){
+let dt=Math.min(.08,(now-prev)/1000);prev=now
+if(started){
+if(!me)while(dt>0){let d=Math.min(.008,dt);step(d);dt-=d}
+if(conn&&now-signal>(me?400:30)){signal=now;send(me?{move:buttons[1]}:{state:S});if(now-remote>20000)stop('상대 응답이 없어 연결을 종료했어.')}
+}
+draw();requestAnimationFrame(frame)}
+requestAnimationFrame(frame)
+</script><script async src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js'"></script></html>

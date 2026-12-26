@@ -48,13 +48,68 @@ td,th{padding:6px 3px}.moves{margin:14px 0}.score{min-width:90px;text-align:cent
 #event{font-size:13px}#browse{font-size:13px;margin:0 0 8px;border:0;background:#f0f6f3;color:#196548;padding:6px}
 #browse:hover,#listEvents:hover{background:#deefe6}
 @media(max-width:880px){#entries{grid-template-columns:1fr}nav{gap:12px}}
+#brief,#pad,#mini,.mobileTip{display:none}
+@media(pointer:coarse),(any-pointer:coarse) and (max-width:1100px){
+body{min-width:0;-webkit-text-size-adjust:100%;background:#f3f7f5}
+header{padding:0 10px;gap:5px;font-size:0;height:38px}
+header strong{font-size:13px}header svg{width:20px}header small:first-of-type,nav span,nav b,.form,#nums,footer,.moves,.keys,section>.note{display:none}
+nav{font-size:0;gap:6px;padding:0 9px;height:43px}nav i{display:none}
+nav :is(#manual,#sound,#listEvents){flex:1;padding:7px 0;font-size:12px;white-space:nowrap}
+#cols{line-height:19px;font-size:11px}#cols span{min-width:52px}
+main{padding:9px;min-height:calc(100dvh - 100px)}
+article{display:flex;flex-direction:column;align-items:stretch;max-width:620px}
+article>div{order:-1}article>div aside+aside,body:not(.match) section{display:none}
+aside{margin:0}input{font-size:16px}button,#choice button,#switch button{min-height:42px;touch-action:manipulation}
+#info{color:#126244}#roster canvas{height:46px;width:40px}#roster button{padding:8px 0}
+.mobileTip{display:block;font-size:12px;line-height:1.6;color:#436559;margin:10px 0 0}
+#guide{max-height:88dvh;overflow:auto}
+.match{overscroll-behavior:none}
+.match :is(header,nav,#cols,article>div,h1,.bar i,.tag){display:none}
+.match main{padding:0;min-height:100dvh}
+.match article{max-width:none}
+.match section{height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:44px 26px minmax(0,1fr) auto;padding:0 0 max(12px,env(safe-area-inset-bottom));background:linear-gradient(#e4ebe8 1px,transparent 1px),linear-gradient(90deg,#e4ebe8 1px,white 1px);background-size:60px 26px;border:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.match .row{grid-row:1;grid-column:1;margin:0!important;padding:0 64px;background:#126244;gap:5px;font-size:13px}
+.match .row b{color:white!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.match .score{font-size:20px;color:white;min-width:62px;margin:0}
+.match .bar{grid-row:2;grid-column:1;justify-content:center;background:#eef6f2;font-size:12px;color:#1b614a;font-weight:bold;gap:6px}
+#event{font-size:12px}
+.match #mini{display:flex;grid-row:1;grid-column:1;align-items:center;justify-content:space-between;padding:0 5px;pointer-events:none;z-index:1}
+#mini button{pointer-events:auto;width:auto;padding:0 8px;min-height:34px;background:#ffffff16;color:white;border-color:#ffffff55;font-size:12px}
+
+.match #c{grid-area:3/1;width:100%;height:100%;min-height:0;min-width:0;max-height:none;object-fit:contain;margin:0}
+.match #pad{display:flex;grid-area:4/1;justify-content:space-between;padding:10px 3vw;gap:12px;touch-action:none;background:#edf4f0;border-top:1px solid #ccdbd3}
+#pad div{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:min(45%,220px)}
+#pad button{padding:0;min-height:clamp(48px,9dvh,78px);border-radius:12px;box-shadow:0 3px #c2d5cb;font-size:14px;touch-action:none;-webkit-tap-highlight-color:transparent}
+#pad [data-k=j]{grid-column:span 2;background:#d9ece2;color:#145640}
+#pad [data-k=l],#pad [data-k=r]{font-size:24px}
+#pad [data-k=power]{color:#964721;background:#fff2e5;border-color:#e1b899;font-size:12px}
+#pad [data-k=power].ready{background:#b64012;color:white}
+#pad button.held{background:#154735;color:white;box-shadow:none;transform:translateY(2px)}
+.match.done article>div{display:block;position:fixed;z-index:5;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(88%,380px);max-height:94dvh;overflow:auto;box-shadow:0 0 0 150vmax #112c2359}
+.done article>div aside+aside{display:block}
+.done :is(#info,#playing,aside:first-child h2){display:none}
+@media(orientation:portrait) and (min-height:610px) and (max-aspect-ratio:3/4){
+.match #brief{display:block;grid-area:3/1;align-self:end;margin:0 12px 12px;text-align:center;color:#246047;padding:10px 4px;border:1px solid #cedfd5;background:white;font-size:13px}
+}
+@media(orientation:landscape){
+.match section{grid-template-rows:38px 22px minmax(0,1fr);padding-bottom:env(safe-area-inset-bottom);--wing:clamp(112px,17vw,185px)}
+.match #c{width:calc(100% - 2 * var(--wing));justify-self:center}
+.match #pad{grid-area:3/1;align-items:end;background:none;border:0;padding:0 6px min(6vh,26px);pointer-events:none}
+#pad div{width:calc(var(--wing) - 12px);gap:5px;pointer-events:auto}
+#pad button{min-height:clamp(46px,16dvh,80px);font-size:12px}
+#pad [data-k=power]{font-size:11px}
+}
+}
 </style>
-<header><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M2 3H22V21H2Z M2 9H22 M2 15H22 M9 3V21"/></svg><strong>OFFICE RALLY</strong><small>│</small> 주간 업무 실적.xlsx　·　v0.4 <i></i><small id="status">연결 대기</small></header>
+<header><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M2 3H22V21H2Z M2 9H22 M2 15H22 M9 3V21"/></svg><strong>OFFICE RALLY</strong><small>│</small> 주간 업무 실적.xlsx　·　v0.5 <i></i><small id="status">연결 대기</small></header>
 <nav><b>홈</b>삽입<span>수식</span>데이터<span>검토</span>보기<i></i><button id=listEvents>이벤트 목록</button><button id=manual>경기 안내</button><button id="sound">효과음 켜기</button></nav>
 <div class="form"> B3　⌄ <em>ƒx</em><span id="formula">=MATCH("기획팀", "영업팀", 5)</span></div><div id=cols></div>
-<main><div id=nums></div><article><section><div class=bar><h1>팀별 실적 추이</h1><i></i><span id=event></span><span class=tag id=mode>족구 · 5점 선승</span></div>
+<main><div id=nums></div><article><section><div class=bar><span id=side class=mobileTip style="margin:0"></span><h1>팀별 실적 추이</h1><i></i><span id=event></span><span class=tag id=mode>족구 · 5점 선승</span></div>
 <div class=row style="margin-top:12px"><b class=left id=n0>기획팀</b><span class=score id=score>0 : 0</span><b class=right id=n1>영업팀</b></div>
 <canvas id=c width=1800 height=860 aria-label="족구 경기장"></canvas>
+<div id=mini><button id=helpGame>안내</button><button id=exitGame>나가기</button></div>
+<div id=brief></div><div id=pad><div><button data-k=j>↑ 점프</button><button data-k=l aria-label=왼쪽>←</button><button data-k=r aria-label=오른쪽>→</button></div>
+<div><button data-k=spin>돌려차기</button><button id=charge data-k=power>필살기</button><button data-k=roll>구르기</button><button class=primary id=kick data-k=k>서브</button></div></div>
 <div class="row keys"><span><kbd>←</kbd> <kbd>→</kbd> 이동</span><span><kbd>↑</kbd> 점프</span><span><kbd>Space</kbd> 서브 · 킥</span></div>
 <div class=moves><span><kbd>Z</kbd> 돌려차기</span><span><kbd>X</kbd> 구르기 킥</span><span><kbd>C</kbd> 필살기</span></div>
 <p class=note>점프 중 <b>Space</b> 스파이크　·　<b>Z</b> 공중 돌려차기　·　<b>X</b> 오버헤드킥<br>헤딩은 자동으로 발동해. 공이 발 앞에 올 때 차면 <b>PERFECT</b>!</p></section>
@@ -62,14 +117,14 @@ td,th{padding:6px 3px}.moves{margin:14px 0}.score{min-width:90px;text-align:cent
 <div id=switch><button id=normal>일반 모드</button><button id=events>이벤트 모드</button></div>
 <button id=browse>이벤트 12종 · 효과 미리보기</button><div id=roster></div><div id=profile></div>
 <label class=who>닉네임<input maxlength=10 id=nick placeholder="선택 입력 · 최대 10자" autocomplete=off></label>
-<div id=choice><button id=host class=primary>친구 대결방 만들기</button><button id=practice>혼자 연습하기</button><button id=enter>코드로 입장</button><div id=codebox hidden><small>입장하면 방장의 모드가 적용돼.</small><input aria-label="초대 코드" placeholder="친구에게 받은 12자리 코드" id=code><button id=go class=primary>입장하기</button></div></div></div><div id=room hidden><div id=playing></div><div id=invite hidden><label><span id=linkname>친구 초대 링크</span><input readonly id=url></label><button class=primary id=copy>링크 복사</button></div><button id=again class=primary hidden>한 판 더</button><button id=leave style="margin-top:8px">나가기</button></div><div id=info role=status>방을 만든 뒤 초대 링크를 친구에게 보내줘.</div></div></aside>
-<aside><h2>경기 집계</h2><table><tr><th>항목</th><th id=team0>왼쪽</th><th id=team1>오른쪽</th></tr><tbody id=stats></tbody></table><div id=log>현재 랠리　0회</div></aside></div></article></main>
+<div id=choice><button id=host class=primary>친구 대결방 만들기</button><button id=practice>혼자 연습하기</button><button id=enter>코드로 입장</button><div id=codebox hidden><small>입장하면 방장의 모드가 적용돼.</small><input aria-label="초대 코드" placeholder="친구에게 받은 12자리 코드" id=code><button id=go class=primary>입장하기</button></div></div></div><div id=room hidden><div id=playing></div><div id=invite hidden><label><span id=linkname>친구 초대 링크</span><input readonly id=url></label><button class=primary id=copy>링크 복사</button></div><button id=again class=primary hidden>한 판 더</button><button id=leave style="margin-top:8px">나가기</button></div><p class=mobileTip>가로로 돌리면 경기장이 넓어져. 이동 버튼을 누른 채 점프와 킥을 함께 눌러 봐.</p><div id=info role=status>방을 만든 뒤 초대 링크를 친구에게 보내줘.</div></div></aside>
+<aside><h2 id=recap>경기 집계</h2><table><tr><th>항목</th><th id=team0>왼쪽</th><th id=team1>오른쪽</th></tr><tbody id=stats></tbody></table><div id=log>현재 랠리　0회</div></aside></div></article></main>
 <footer>‹　› <b>주간 실적</b> <span id=foot>준비</span><i></i>Office Rally　│　100%</footer>
 <dialog id=catalog aria-labelledby="catalogTitle"><form method=dialog><h2 id=catalogTitle>이벤트 목록 · 12종</h2><button autofocus>닫기</button></form>
 <p>이벤트 모드에서 랠리 시간 10초마다 하나씩 발동해. 2초 전에 상단에서 알려줄게.<br>12종을 한 번씩 무작위 순서로 만나고 나면 다시 섞어. 효과는 두 선수에게 동일하게 적용돼.</p>
 <div id=entries></div></dialog>
 <dialog id=guide><h2>경기 안내 · 5점 선승</h2>
-<p><b>기본 규칙</b>　한쪽에서 세 번까지 터치하고, 바운드는 한 번까지 허용해. 머리로 받아 띄운 뒤 점프로 연결해 봐. 서브는 Space로 시작해.</p>
+<p class=mobileTip><b>터치 조작</b>　서브와 킥은 오른쪽 아래 버튼이야. Z는 돌려차기, X는 구르기, C는 필살기야. 점프 중 킥은 스파이크, 구르기는 오버헤드킥이야.</p><p><b>기본 규칙</b>　한쪽에서 세 번까지 터치하고, 바운드는 한 번까지 허용해. 머리로 받아 띄운 뒤 점프로 연결해 봐. 서브는 Space 또는 서브 버튼으로 시작해.</p>
 <p><b>타격</b>　Z는 멀리, X는 이동 방향으로 구르며 짧게 차. 제자리에서는 네트 쪽으로 굴러. 이동하면서도 Z와 X를 쓸 수 있어. 점프 중에는 Z로 공중 돌려차기, X로 오버헤드킥이 가능해. 좌우 키로 목표 지점도 조절할 수 있어.</p>
 <p><b>판정</b>　MISS 헛발질 · BAD 80% · GOOD 100% · GREAT 115% · PERFECT 135%. 랠리 5회마다 속도가 5%씩 올라가고 20회부터는 +20%로 유지돼. 일반 공격은 최대 160%이며 득점하면 가속이 초기화돼.</p>
 <p><b>필살기</b>　7칸이 차면 공 가까이에서 C. 서브 0 · 일반 1 · 헤딩 0.5 · PERFECT 또는 필살기 수비 2칸. 보상은 중복되지 않아. 득점해도 충전량은 유지되고 필살기엔 랠리 가속이 없어.</p>
@@ -95,7 +150,7 @@ let arg=location.hash.slice(1),join=/^or4-[a-f0-9]{12}$/.test(arg)
 const fileMode=location.protocol==='file:'
 if(fileMode){
 $('linkname').textContent='친구 초대 코드';$('copy').textContent='코드 복사'
-$('info').textContent='친구와 v0.4 파일을 열고 12자리 코드를 공유해 줘. 모드는 방장이 정해.'
+$('info').textContent='친구와 v0.5 파일을 열고 12자리 코드를 공유해 줘. 모드는 방장이 정해.'
 }
 $('enter').onclick=()=>{$('codebox').hidden=!$('codebox').hidden;$('code').focus()}
 $('go').onclick=()=>{
@@ -103,7 +158,7 @@ let s=$('code').value.trim().split('#').pop().toLowerCase();if(/^[a-f0-9]{12}$/.
 if(!/^or4-[a-f0-9]{12}$/.test(s))return info('초대 코드를 다시 확인해 줘.')
 arg=s;join=true;$('host').textContent='초대받은 방 입장';$('host').onclick()
 }
-if(join){$('host').textContent='초대받은 방 입장';$('info').textContent='친구가 기다리는 방이야. 입장하면 오른쪽에서 시작해.'}
+if(join){$('status').textContent='초대 도착 · 입장해 줘';$('host').textContent='초대받은 방 입장';$('info').textContent='캐릭터를 고르고 ‘초대받은 방 입장’을 눌러 줘. 오른쪽에서 시작해.'}
 $('sound').onclick=()=>{ac??=new AudioContext;ac.resume();muted=!muted;$('sound').textContent=muted?'효과음 켜기':'효과음 끄기';tone(550)}
 function tone(f){if(muted)return;let o=ac.createOscillator(),v=ac.createGain();o.frequency.value=f;o.connect(v);v.connect(ac.destination);v.gain.value=.08;v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.14);o.start();o.stop(ac.currentTime+.15)}
 const catalog=[
@@ -504,7 +559,7 @@ if(S.phase==='live'){
  }
 }
 dialogue();ctx.restore()
-let text=role==='idle'?'대결방 만들기 또는 혼자 연습':!started?'친구 연결 대기 중':S.phase==='over'?names[S.server]+' 승리!':S.phase==='point'?S.reason+' · '+names[S.server]+' 득점':S.phase==='serve'?(me===S.server?'Space 키로 서브':names[S.server]+' 서브'):''
+let text=role==='idle'?'대결방 만들기 또는 혼자 연습':!started?'친구 연결 대기 중':S.phase==='over'?names[S.server]+' 승리!':S.phase==='point'?S.reason+' · '+names[S.server]+' 득점':S.phase==='serve'?(me===S.server?(pad.offsetWidth?'서브 버튼을 눌러 줘':'Space 키로 서브'):names[S.server]+' 서브'):''
 if(text){let w=Math.max(192,text.length*17+32);rect(450-w/2,53,w,44,'#173f35');label(text,450,81,'white',18)}
 if(lastEv!==S.ev){
  if(S.phase==='point'||S.phase==='over')tone(720)
@@ -519,9 +574,9 @@ if(eventMode&&started&&S.phase!=='over'){
  else if(S.upcoming>=0)alert=events[S.upcoming]+' '+Math.ceil(S.deadline-S.clock)+'초 전'
  else alert='다음 이벤트 '+Math.ceil(S.deadline-S.clock)+'초'
 }
-let key=JSON.stringify([alert,S.move,S.grade,S.scores,S.hits,S.perfects,S.wins,S.rally,names,role,S.phase,choices,eventMode,started])
+let key=JSON.stringify([alert,S.meter,S.server,S.move,S.grade,S.scores,S.hits,S.perfects,S.wins,S.rally,names,role,S.phase,choices,eventMode,started])
 if(key!==last){
- last=key;$('event').textContent=alert
+ last=key;padView();$('event').textContent=alert
  $('mode').textContent=(eventMode?'이벤트':'일반')+' · 5점 선승'
  $('score').textContent=S.scores.join(' : ')
  names.forEach((n,i)=>{$('team'+i).textContent=(i?'우 · ':'좌 · ')+job(i)[0];$('team'+i).style.color=job(i)[6];$('n'+i).textContent=n;$('n'+i).style.color=job(i)[6]})
@@ -542,7 +597,7 @@ function nickname(defaultName){return $('nick').value.trim().slice(0,10)||defaul
 function send(data){if(conn?.open)conn.send(data)}
 function rematch(i){retry|=1<<i;if(role==='cpu'||retry===3){retry=0;reset();info('새 경기 시작!')}else if(!i)info('상대의 재경기 동의를 기다리고 있어.')}
 $('again').onclick=()=>{document.activeElement.blur();if(me){send({again:1});info('상대의 재경기 동의를 기다리고 있어.')}else rematch(0)}
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('url').value);info('복사했어. 친구에게 보내고 이 탭을 열어 둬.')}catch{$('url').select();info('Ctrl+C로 복사해서 친구에게 보내줘.');return}document.activeElement.blur()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('url').value);info('복사했어. 친구에게 보내고 이 탭을 열어 둬.')}catch{$('url').select();info('선택한 내용을 복사해서 친구에게 보내줘.');return}document.activeElement.blur()}
 $('host').onclick=()=>{
 if(!window.Peer)return info('연결 모듈을 불러오지 못했어. 네트워크를 확인하고 새로고침해 줘.')
 let id='or4-'+crypto.randomUUID().replaceAll('-','').slice(0,12),t=++token
@@ -576,14 +631,61 @@ if(!me){if(a.again&&S.phase==='over')rematch(1);if(a.move){buttons[1].l=!!a.move
 })
 }
 }
+const fingers=new Map(), heldKeys=new Set(),pad=$('pad')
+function movement(){
+ const a=[...heldKeys,...fingers.values()]
+ for(const k of ['l','r'])buttons[me][k]=a.includes(k)
+ if(me&&started)send({move:buttons[me]})
+ for(const el of pad.querySelectorAll('button'))el.classList.toggle('held',a.includes(el.dataset.k))
+}
+function fire(k){if(me)send({tap:k});else tap(0,k)}
+function releaseAll(){heldKeys.clear();fingers.clear();movement()}
+function release(e){if(fingers.delete(e.pointerId))movement()}
+pad.oncontextmenu=e=>e.preventDefault()
+pad.onpointerdown=e=>{
+ const el=e.target.closest('[data-k]')
+ if(!el||!started||reading()||e.button!==0)return
+ e.preventDefault();el.setPointerCapture(e.pointerId)
+ const k=el.dataset.k
+ fingers.set(e.pointerId,k);movement()
+ if(k!=='l'&&k!=='r')fire(k)
+}
+pad.onpointermove=e=>{
+ const old=fingers.get(e.pointerId)
+ if(old!=='l'&&old!=='r')return
+ const k=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-k]')?.dataset.k
+ if((k==='l'||k==='r')&&old!==k){fingers.set(e.pointerId,k);movement()}
+}
+pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=release
+document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseAll()})
+window.addEventListener('orientationchange',releaseAll)
+$('exitGame').onclick=()=> $('leave').click()
+
+$('helpGame').onclick=()=> $('manual').click()
+function padView(){
+ const done=started&&S.phase==='over'
+ if(document.body.classList.contains('match')!==started){
+   document.body.classList.toggle('match',started)
+   releaseAll()
+   if(pad.offsetWidth)window.scrollTo(0,0)
+ }
+ if(done&&!document.body.classList.contains('done'))releaseAll();document.body.classList.toggle('done',done)
+ if(done)$('recap').textContent=names[S.server]+' 승리 · '+S.scores.join(' : ');else $('recap').textContent='경기 집계';$('brief').textContent=job(me)[0]+' · '+job(me)[1]+'　'+S.meter[me]+' / 7　│　가속 +'+Math.round(bonus(S.rally)*100)+'%'
+ const serve=S.phase==='serve'
+ $('kick').textContent=serve?'서브':'킥'
+ $('charge').textContent=S.meter[me]>=7?'🔥 필살기':'필살기 '+S.meter[me]
+ $('charge').classList.toggle('ready',S.meter[me]>=7)
+ $('side').textContent=(me?'우':'좌')+' · '+(serve?(S.server===me?'내 서브':'상대 서브'):'랠리 '+S.rally)
+}
+
 function key(e,down){
 if(!started||reading()||(e.target.tagName==='INPUT'&&!e.target.readOnly)||e.ctrlKey||e.altKey||e.metaKey)return
 let k={ArrowLeft:'l',ArrowRight:'r',KeyA:'l',KeyD:'r',ArrowUp:'j',KeyW:'j',Space:'k',KeyZ:'spin',KeyX:'roll',KeyC:'power'}[e.code]
 if(!k)return;e.preventDefault();if(e.repeat)return
-if(k==='r'||k==='l'){buttons[me][k]=down;if(me)send({move:buttons[me]})}
+if(k==='r'||k==='l'){if(down)heldKeys.add(k);else heldKeys.delete(k);movement()}
 else if(down){if(me)send({tap:k});else tap(0,k)}
 }
-onkeydown=e=>key(e,true);onkeyup=e=>key(e,false);onblur=()=>{buttons[me]={};if(me)send({move:{}})}
+onkeydown=e=>key(e,true);onkeyup=e=>key(e,false);onblur=releaseAll
 $('guide').onclose=()=>document.activeElement.blur()
 $('manual').onclick=()=>{onblur();$('guide').showModal()}
 let prev=performance.now()

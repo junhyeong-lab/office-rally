@@ -101,10 +101,10 @@ aside{margin:0}input{font-size:16px}button,#choice button,#switch button{min-hei
 }
 }
 </style>
-<header><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M2 3H22V21H2Z M2 9H22 M2 15H22 M9 3V21"/></svg><strong>OFFICE RALLY</strong><small>│</small> 주간 업무 실적.xlsx　·　v0.5 <i></i><small id="status">연결 대기</small></header>
+<header><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M2 3H22V21H2Z M2 9H22 M2 15H22 M9 3V21"/></svg><strong>OFFICE RALLY</strong><small>│</small> 주간 업무 실적.xlsx　·　v0.6 <i></i><small id="status">연결 대기</small></header>
 <nav><b>홈</b>삽입<span>수식</span>데이터<span>검토</span>보기<i></i><button id=listEvents>이벤트 목록</button><button id=manual>경기 안내</button><button id="sound">효과음 켜기</button></nav>
 <div class="form"> B3　⌄ <em>ƒx</em><span id="formula">=MATCH("기획팀", "영업팀", 5)</span></div><div id=cols></div>
-<main><div id=nums></div><article><section><div class=bar><span id=side class=mobileTip style="margin:0"></span><h1>팀별 실적 추이</h1><i></i><span id=event></span><span class=tag id=mode>족구 · 5점 선승</span></div>
+<main><div id=nums></div><article><section><div class=bar><span id=network class=mobileTip style="margin:0;font-size:11px"></span><span id=side class=mobileTip style="margin:0"></span><h1>팀별 실적 추이</h1><i></i><span id=event></span><span class=tag id=mode>족구 · 5점 선승</span></div>
 <div class=row style="margin-top:12px"><b class=left id=n0>기획팀</b><span class=score id=score>0 : 0</span><b class=right id=n1>영업팀</b></div>
 <canvas id=c width=1800 height=860 aria-label="족구 경기장"></canvas>
 <div id=mini><button id=helpGame>안내</button><button id=exitGame>나가기</button></div>
@@ -117,7 +117,8 @@ aside{margin:0}input{font-size:16px}button,#choice button,#switch button{min-hei
 <div id=switch><button id=normal>일반 모드</button><button id=events>이벤트 모드</button></div>
 <button id=browse>이벤트 12종 · 효과 미리보기</button><div id=roster></div><div id=profile></div>
 <label class=who>닉네임<input maxlength=10 id=nick placeholder="선택 입력 · 최대 10자" autocomplete=off></label>
-<div id=choice><button id=host class=primary>친구 대결방 만들기</button><button id=practice>혼자 연습하기</button><button id=enter>코드로 입장</button><div id=codebox hidden><small>입장하면 방장의 모드가 적용돼.</small><input aria-label="초대 코드" placeholder="친구에게 받은 12자리 코드" id=code><button id=go class=primary>입장하기</button></div></div></div><div id=room hidden><div id=playing></div><div id=invite hidden><label><span id=linkname>친구 초대 링크</span><input readonly id=url></label><button class=primary id=copy>링크 복사</button></div><button id=again class=primary hidden>한 판 더</button><button id=leave style="margin-top:8px">나가기</button></div><p class=mobileTip>가로로 돌리면 경기장이 넓어져. 이동 버튼을 누른 채 점프와 킥을 함께 눌러 봐.</p><div id=info role=status>방을 만든 뒤 초대 링크를 친구에게 보내줘.</div></div></aside>
+<label style="display:flex;align-items:center;gap:6px;font-size:13px;margin-top:9px;color:#20523f"><input type=checkbox id=relayOnly style="width:17px;height:17px;margin:0">중계로 바로 연결</label>
+<div style="font-size:12px;line-height:1.45;color:#526961;margin:6px 0">기본은 직접 연결, 실패하면 자동 중계 · EMQX 공개 테스트 서버에 암호화된 경기 데이터만 전송해. 초대 링크는 상대에게만 공유해 줘.</div><div id=choice><button id=host class=primary>친구 대결방 만들기</button><button id=practice>혼자 연습하기</button><button id=enter>코드로 입장</button><div id=codebox hidden><small>입장하면 방장의 모드가 적용돼.</small><input aria-label="초대 코드" placeholder="친구에게 받은 32자리 코드" id=code><button id=go class=primary>입장하기</button></div></div></div><div id=room hidden><div id=playing></div><div id=invite hidden><label><span id=linkname>친구 초대 링크</span><input readonly id=url></label><button class=primary id=copy>링크 복사</button></div><button id=again class=primary hidden>한 판 더</button><button id=leave style="margin-top:8px">나가기</button></div><p class=mobileTip>가로로 돌리면 경기장이 넓어져. 이동 버튼을 누른 채 점프와 킥을 함께 눌러 봐.</p><div id=info role=status>방을 만든 뒤 초대 링크를 친구에게 보내줘.</div></div></aside>
 <aside><h2 id=recap>경기 집계</h2><table><tr><th>항목</th><th id=team0>왼쪽</th><th id=team1>오른쪽</th></tr><tbody id=stats></tbody></table><div id=log>현재 랠리　0회</div></aside></div></article></main>
 <footer>‹　› <b>주간 실적</b> <span id=foot>준비</span><i></i>Office Rally　│　100%</footer>
 <dialog id=catalog aria-labelledby="catalogTitle"><form method=dialog><h2 id=catalogTitle>이벤트 목록 · 12종</h2><button autofocus>닫기</button></form>
@@ -134,7 +135,7 @@ aside{margin:0}input{font-size:16px}button,#choice button,#switch button{min-hei
 ctx.scale(2,2)
 for(let i=0;i<27;i++)$('cols').innerHTML+='<span>'+(i?String.fromCharCode(64+i):'　')+'</span>'
 for(let i=1;i<65;i++)$('nums').innerHTML+='<span>'+i+'</span>'
-let S,role='idle',me=0,buttons=[{},{}],peer,conn,started=false,ac,muted=true,names=['기획팀','영업팀'],retry=0,token=0,last=0,remote=0,signal=0
+let S,role='idle',me=0,buttons=[{},{}],started=false,ac,muted=true,names=['기획팀','영업팀'],retry=0,last=0,remote=0,signal=0
 
 const roster=[
  ['신입','열정 폭발','이동 속도 +15%','화염을 두른 직선 강타','감사합니다!','죄송합니다!','#087557','#e9f7f0','#ff6a17'],
@@ -146,18 +147,19 @@ let pick=0,eventMode=false,choices=[0,1]
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),job=i=>roster[choices[i]]
 $('manual').onclick=()=>{$('guide').showModal()}
 $('guide').onclose=()=>document.activeElement.blur()
-let arg=location.hash.slice(1),join=/^or4-[a-f0-9]{12}$/.test(arg)
+let arg=location.hash.slice(1),join=/^or6-[a-f0-9]{32}$/.test(arg)
 const fileMode=location.protocol==='file:'
 if(fileMode){
 $('linkname').textContent='친구 초대 코드';$('copy').textContent='코드 복사'
-$('info').textContent='친구와 v0.5 파일을 열고 12자리 코드를 공유해 줘. 모드는 방장이 정해.'
+$('info').textContent='친구와 v0.6 파일을 열고 32자리 코드를 공유해 줘. 모드는 방장이 정해.'
 }
 $('enter').onclick=()=>{$('codebox').hidden=!$('codebox').hidden;$('code').focus()}
 $('go').onclick=()=>{
-let s=$('code').value.trim().split('#').pop().toLowerCase();if(/^[a-f0-9]{12}$/.test(s))s='or4-'+s
-if(!/^or4-[a-f0-9]{12}$/.test(s))return info('초대 코드를 다시 확인해 줘.')
+let s=$('code').value.trim().split('#').pop().toLowerCase();if(/^[a-f0-9]{32}$/.test(s))s='or6-'+s
+if(!/^or6-[a-f0-9]{32}$/.test(s))return info('초대 코드를 다시 확인해 줘.')
 arg=s;join=true;$('host').textContent='초대받은 방 입장';$('host').onclick()
 }
+if(!join&&arg.startsWith('or'))info('이전 버전 초대장이야. v0.6에서 방을 새로 만들어 링크를 받아 줘.')
 if(join){$('status').textContent='초대 도착 · 입장해 줘';$('host').textContent='초대받은 방 입장';$('info').textContent='캐릭터를 고르고 ‘초대받은 방 입장’을 눌러 줘. 오른쪽에서 시작해.'}
 $('sound').onclick=()=>{ac??=new AudioContext;ac.resume();muted=!muted;$('sound').textContent=muted?'효과음 켜기':'효과음 끄기';tone(550)}
 function tone(f){if(muted)return;let o=ac.createOscillator(),v=ac.createGain();o.frequency.value=f;o.connect(v);v.connect(ac.destination);v.gain.value=.08;v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.14);o.start();o.stop(ac.currentTime+.15)}
@@ -559,7 +561,7 @@ if(S.phase==='live'){
  }
 }
 dialogue();ctx.restore()
-let text=role==='idle'?'대결방 만들기 또는 혼자 연습':!started?'친구 연결 대기 중':S.phase==='over'?names[S.server]+' 승리!':S.phase==='point'?S.reason+' · '+names[S.server]+' 득점':S.phase==='serve'?(me===S.server?(pad.offsetWidth?'서브 버튼을 눌러 줘':'Space 키로 서브'):names[S.server]+' 서브'):''
+let text=paused?'연결 복구 중 · 경기 일시 정지':role==='idle'?'대결방 만들기 또는 혼자 연습':!started?'친구 연결 대기 중':S.phase==='over'?names[S.server]+' 승리!':S.phase==='point'?S.reason+' · '+names[S.server]+' 득점':S.phase==='serve'?(me===S.server?(pad.offsetWidth?'서브 버튼을 눌러 줘':'Space 키로 서브'):names[S.server]+' 서브'):''
 if(text){let w=Math.max(192,text.length*17+32);rect(450-w/2,53,w,44,'#173f35');label(text,450,81,'white',18)}
 if(lastEv!==S.ev){
  if(S.phase==='point'||S.phase==='over')tone(720)
@@ -590,46 +592,224 @@ if(key!==last){
 }
 function info(s){$('info').textContent=s}
 function active(r){role=r;me=+(r==='guest');$('room').hidden=r==='idle';$('lobby').hidden=r!=='idle';$('invite').hidden=true;$('status').textContent={idle:'연결 대기',cpu:'연습 모드',guest:'연결 중',host:'방 개설 중'}[r];$('mode').textContent=r==='cpu'?'연습 · 5점 선승':'족구 · 5점 선승';document.activeElement.blur()}
-function stop(msg){token++;retry=0;started=false;join=false;arg='';$('host').textContent='친구 대결방 만들기';let p=peer;peer=conn=null;p?.destroy();active('idle');configure(pick,eventMode);names=['기획팀','영업팀'];S=null;reset();info(msg)}
+function stop(msg){retry=0;started=false;join=false;arg='';$('host').textContent='친구 대결방 만들기';net?.close();net=null;paused=false;routeName='';$('network').textContent='';active('idle');configure(pick,eventMode);names=['기획팀','영업팀'];S=null;reset();info(msg)}
 $('leave').onclick=()=>{location.reload()}
 $('practice').onclick=()=>{active('cpu');reset();names=[nickname('기획팀'),'CPU'];started=true;info('왼쪽이 내 팀이야. 공이 가까워지면 Space를 눌러봐.')}
 function nickname(defaultName){return $('nick').value.trim().slice(0,10)||defaultName}
-function send(data){if(conn?.open)conn.send(data)}
+function send(data){net?.send(data)}
 function rematch(i){retry|=1<<i;if(role==='cpu'||retry===3){retry=0;reset();info('새 경기 시작!')}else if(!i)info('상대의 재경기 동의를 기다리고 있어.')}
 $('again').onclick=()=>{document.activeElement.blur();if(me){send({again:1});info('상대의 재경기 동의를 기다리고 있어.')}else rematch(0)}
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('url').value);info('복사했어. 친구에게 보내고 이 탭을 열어 둬.')}catch{$('url').select();info('선택한 내용을 복사해서 친구에게 보내줘.');return}document.activeElement.blur()}
-$('host').onclick=()=>{
-if(!window.Peer)return info('연결 모듈을 불러오지 못했어. 네트워크를 확인하고 새로고침해 줘.')
-let id='or4-'+crypto.randomUUID().replaceAll('-','').slice(0,12),t=++token
-active(join?'guest':'host');if(join)choices=[(pick+1)%4,pick];info('대결 서버에 연결 중…')
-let fail=()=>{if(t===token)stop('연결이 끊겼거나 방에 들어갈 수 없어. 둘 다 새 방 링크로 다시 시도해 줘.')}
-setTimeout(()=>{if(t===token&&!started&&$('invite').hidden)fail()},20000)
-let p=peer=new Peer(id,{secure:true})
-p.on('error',e=>{if(!started&&e.type!=='peer-unavailable')fail();else if(e.type==='peer-unavailable'&&!started&&t===token)stop('방을 찾을 수 없어. 방장이 탭을 열어 뒀는지, 코드가 맞는지 확인해 줘.')})
-p.on('disconnected',()=>{if(t===token&&!started)fail()})
-p.on('open',()=>{
-if(t!==token)return
-if(join)return wire(p.connect(arg,{reliable:true,serialization:'json'}))
-$('invite').hidden=false;$('url').value=fileMode?id.slice(4):location.href.split('#')[0]+'#'+id;$('status').textContent='친구 대기 중';info('복사해서 친구에게 보내고 이 탭을 열어 둬.')
-})
-p.on('connection',c=>{if(join||conn){c.on('open',()=>c.close());return}wire(c)})
-function wire(c){
-conn=c;setTimeout(()=>{if(conn===c&&!started)fail()},20000);c.on('close',fail);c.on('error',fail)
-c.on('open',()=>{if(t!==token)return;remote=performance.now();send({rank:pick,mode:eventMode,name:nickname(me?'영업팀':'기획팀')})})
-c.on('data',a=>{
-if(t!==token||!a)return
-remote=performance.now()
-if(typeof a.name==='string'&&!started){
-if(!Number.isInteger(a.rank)||!roster[a.rank])return fail()
-choices[me]=pick;choices[1-me]=a.rank;if(me)eventMode=!!a.mode
-reset()
-names[me]=nickname(me?'영업팀':'기획팀');names[1-me]=a.name.slice(0,10);started=true;$('invite').hidden=true;$('status').textContent='1:1 연결됨';info(me?'오른쪽이 내 팀이야. 상대가 서브하면 받아쳐!':'왼쪽이 내 팀이야. Space로 서브해 봐.')
+// Small MQTT 3.1.1 client: clean sessions, one subscription, no retained messages.
+const utf=new TextEncoder(),decode=new TextDecoder()
+const randomHex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>b.toString(16).padStart(2,'0')).join('')
+function packet(type,body){
+ let n=body.length,h=[type]
+ do{let b=n%128;n=Math.floor(n/128);h.push(b+(n?128:0))}while(n)
+ return new Uint8Array([...h,...body])
 }
-if(!started)return
-if(me&&a.state?.p?.length===2&&a.state.meter?.length===2){if(S.phase==='over'&&a.state.phase!=='over')info('새 경기 시작!');S=a.state}
-if(!me){if(a.again&&S.phase==='over')rematch(1);if(a.move){buttons[1].l=!!a.move.l;buttons[1].r=!!a.move.r}if(a.tap)tap(1,a.tap)}
-})
+function field(s){const b=utf.encode(s);return [b.length>>8,b.length&255,...b]}
+function broker(base,key,side,receive,ready,down){
+ const ws=new WebSocket('wss://broker.emqx.io:8084/mqtt','mqtt')
+ ws.binaryType='arraybuffer'
+ const incoming=base+side,outgoing=base+(1-side),prefix=field(outgoing)
+ let alive=true,buf=new Uint8Array(),rx=Promise.resolve(),tx=Promise.resolve(),inflight=0
+ const deadline=setTimeout(lost,8500)
+ let pong=Date.now()
+ const ping=setInterval(()=>{
+  if(Date.now()-pong>40000)return lost()
+  if(ws.readyState===1)ws.send(new Uint8Array([192,0]))
+ },16000)
+ function close(){alive=false;clearTimeout(deadline);clearInterval(ping);ws.close()}
+ function lost(){if(alive){close();down()}}
+ const channel={close,send(msg){
+  if(!alive||ws.readyState!==1)return
+  if(msg.state&&(ws.bufferedAmount>8192||inflight>1))return
+  const data=utf.encode(JSON.stringify(msg));inflight++
+  tx=tx.then(async()=>{
+   const iv=crypto.getRandomValues(new Uint8Array(12))
+   const enc=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:utf.encode(outgoing)},key,data)
+   if(alive)ws.send(packet(48,[...prefix,...iv,...new Uint8Array(enc)]))
+  }).catch(lost).finally(()=>inflight--)
+ }}
+ ws.onclose=ws.onerror=lost
+ ws.onopen=()=>ws.send(packet(16,[...field('MQTT'),4,2,0,45,...field('or6'+randomHex(9))]))
+ function handle(type,b){
+  if(type===32){
+   if(b[1]!==0)return lost()
+   ws.send(packet(130,[0,1,...field(incoming),0]))
+  }else if(type===144){
+   if(b[2]!==0)return lost()
+   clearTimeout(deadline);ready(channel)
+  }else if(type===48){
+   const n=2+b[0]*256+b[1]
+   if(n+28>b.length||decode.decode(b.slice(2,n))!==incoming)return
+   rx=rx.then(async()=>{
+    if(!alive)return
+    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(n,n+12),additionalData:utf.encode(incoming)},key,b.slice(n+12))
+    if(alive)receive(JSON.parse(decode.decode(plain)),channel)
+   }).catch(()=>{})
+  }
+ }
+ ws.onmessage=e=>{
+  if(!alive||e.data.byteLength>65536)return
+  pong=Date.now()
+  buf=new Uint8Array([...buf,...new Uint8Array(e.data)])
+  while(buf.length>1){
+   let i=1,n=0,m=1
+   do{if(i>=buf.length)return;if(i>4)return lost();n+=(buf[i]&127)*m;m*=128}while(buf[i++]&128)
+   if(n>32768)return lost()
+   if(i+n>buf.length)return
+   handle(buf[0],buf.slice(i,i+n));buf=buf.slice(i+n)
+  }
+ }
+ return channel
 }
+let net=null,paused=false,routeName=''
+function status6(head,note){$('status').textContent=head;info(note);$('network').textContent=head}
+$('host').onclick=async()=>{
+ if(net||role!=='idle')return
+ if(!window.crypto?.subtle)return info('보안 연결을 지원하는 최신 브라우저에서 HTTPS 주소로 열어 줘.')
+ const room=join?arg:'or6-'+randomHex(16),id=randomHex(10),guest=join
+ active(guest?'guest':'host')
+ const side=me,force=$('relayOnly').checked
+ status6(guest?'입장 중':'방 개설 중',force?'중계 서버에 연결 중…':'직접 연결과 중계 서버를 확인 중…')
+ let link=null,relay=null,pending=null,dc=null,other='',p=null,open=false,done=false
+ let tries=0,next=0,lastHello=0,seq=0,seen=0,begin=Date.now(),watch,topic,key
+ const hello={rank:pick,mode:eventMode,name:nickname(side?'영업팀':'기획팀')}
+ function close(){
+  if(done)return
+  done=true;clearInterval(watch);pending?.close();relay?.close();p?.destroy()
+ }
+ net={close,send(a){if(link&&!paused)emit(link,a)}}
+ function fail(msg){
+  if(done)return
+  stop(msg)
+  if(guest){arg=room;join=true;$('host').textContent='초대받은 방 다시 입장'}
+  $('status').textContent='연결 실패'
+ }
+ function emit(ch,data){
+  if(!ch||done)return
+  try{ch.send({from:id,to:other,seq:++seq,...data})}catch{if(link===ch)recover()}
+ }
+ function present(){
+  if(done||started||guest)return
+  $('invite').hidden=false
+  $('url').value=fileMode?room.slice(4):location.href.split('#')[0]+'#'+room
+  status6('친구 대기 중','이 탭을 열어 둬. '+(open?'직접 연결 준비됨. ':'')+(relay?'중계 준비됨.':tries>=3?'중계 접속 실패. 직접 연결만 가능해.':'중계 확인 중…'))
+ }
+ function recover(){
+  if(done||paused)return
+  paused=true;link=null;begin=Date.now();tries=0;next=0;lastHello=0
+  releaseAll();buttons=[{},{}];last=0
+  status6('재연결 중','경기를 잠시 멈췄어. 중계로 다시 연결하고 있어.')
+  startRelay()
+ }
+ function receive(a,ch){
+  if(done||!a||typeof a.from!=='string'||a.from===id||(a.to&&a.to!==id)||(other&&a.from!==other))return
+  if(ch!==relay&&ch!==dc)return
+  if(!Number.isSafeInteger(a.seq)||a.seq<=seen)return
+  if(a.hello){
+   const h=a.hello
+   if(!Number.isInteger(h.rank)||!roster[h.rank]||typeof h.name!=='string'||(guest&&a.to!==id))return
+   if(link&&link===relay&&ch!==relay)return
+   if(guest&&paused&&ch!==relay)return
+   other=a.from;seen=a.seq;remote=performance.now()
+   if(!started){
+    choices[side]=pick;choices[1-side]=h.rank;if(guest)eventMode=!!h.mode
+    reset();names[side]=hello.name;names[1-side]=h.name.slice(0,10)
+    started=true;$('invite').hidden=true
+   }
+   link=ch;paused=false;routeName=ch===relay?'중계':'직접';last=0;signal=0
+   status6('1:1 연결됨 · '+routeName,guest?'오른쪽이 내 팀이야.':'왼쪽이 내 팀이야. 서브로 시작해 봐.')
+   if(ch===relay){dc=null;p?.destroy();p=null;open=false}
+   if(!guest)emit(ch,{hello})
+   else emit(ch,{move:buttons[1]})
+   return
+  }
+  if(!started||ch!==link||a.to!==id||a.from!==other)return
+  seen=a.seq;remote=performance.now()
+  if(guest&&a.state?.p?.length===2&&a.state.meter?.length===2&&Array.isArray(a.state.scores)&&Array.isArray(a.state.papers)){
+   if(S.phase==='over'&&a.state.phase!=='over'){retry=0;info('새 경기 시작!')}S=a.state
+  }
+  if(!guest){
+   if(a.again&&S.phase==='over')rematch(1)
+   if(a.move){buttons[1].l=!!a.move.l;buttons[1].r=!!a.move.r}
+   if(['k','spin','roll','power','j'].includes(a.tap))tap(1,a.tap)
+  }
+ }
+ function startRelay(){
+  if(done||pending||relay||tries>=3||Date.now()<next||!key)return
+  tries++
+  function down(){
+   pending=relay=null;next=Date.now()+1000*tries
+   if(done)return
+   if(link&&link!==dc)recover()
+   if(!started&&open&&!guest)present()
+   if(!started&&!open&&!guest)status6('방 연결 확인 중','중계 접속 실패 · '+tries+'/3회. 중계 서버 연결을 확인해 줘.')
+   if(!started&&guest)status6('연결 확인 중','중계 접속 실패 · '+tries+'/3회. 직접 연결도 확인하고 있어.')
+  }
+  try{pending=broker(topic,key,side,receive,ch=>{
+   pending=null;relay=ch;tries=0
+   if(!guest)present()
+   else if(!started)status6('중계 준비됨','방장 응답을 기다리고 있어. 초대 링크와 방장 탭을 확인해 줘.')
+   tick()
+  },down)}catch{down()}
+ }
+ function wire(c){
+  if(done||started||dc||(guest&&relay)){c.close();return}
+  dc=c
+  const lost=()=>{
+   if(done||dc!==c)return
+   dc=null
+   if(link===c)recover()
+   else if(!started&&guest)startRelay()
+  }
+  c.on('error',lost);c.on('close',lost)
+  c.on('open',()=>{if(guest&&c===dc&&!started)emit(c,{hello})})
+  c.on('data',a=>receive(a,c))
+ }
+ function tick(){
+  if(done)return
+  const now=Date.now(),elapsed=now-begin
+  if(started&&!paused){
+   if(performance.now()-remote>6500)recover()
+   else if(performance.now()-signal>950){signal=performance.now();emit(link,{heartbeat:1})}
+   return
+  }
+  if(elapsed>32000&&(guest||paused||(!relay&&!open)))return fail(paused?'재연결 시간이 지났어. 새 방을 만들어 줘.':relay?'중계에는 접속했지만 상대 응답이 없어. 방장 탭과 새 초대 링크를 확인해 줘.':'중계 서버에 접속하지 못했어. 네트워크에서 WebSocket 연결이 허용되는지 확인해 줘.')
+  if(!guest||force||paused||elapsed>=4500||!p)startRelay()
+  if(guest&&relay&&now-lastHello>900){
+   lastHello=now
+   if(dc&&!started){const old=dc;dc=null;old.close()}
+   emit(relay,{hello})
+  }
+ }
+ try{
+  const raw=Uint8Array.from(room.slice(4).match(/../g),s=>parseInt(s,16))
+  key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt'])
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),b=>b.toString(16).padStart(2,'0')).join('')
+  if(done)return
+  topic='office-rally/v6/'+hash.slice(32)+'/'
+  const address='or6-'+hash.slice(0,32)
+  if(!force&&window.Peer){
+   try{
+    p=new Peer(guest?'or6-'+id:address,{secure:true})
+    p.on('open',()=>{
+     if(done||started||!p||(guest&&relay))return
+     open=true
+     if(guest){
+      status6('직접 연결 중','4.5초 안에 연결되지 않으면 중계로 전환해.')
+      try{wire(p.connect(address,{reliable:true,serialization:'json'}))}catch{startRelay()}
+     }else present()
+    })
+    p.on('connection',c=>guest?c.close():wire(c))
+    const offline=()=>{open=false;if(!started&&!done){startRelay();if(!guest&&relay)present()}}
+    p.on('error',offline);p.on('disconnected',offline)
+   }catch{p=null}
+  }
+  watch=setInterval(tick,350);tick()
+ }catch{fail('방을 준비하지 못했어. 최신 브라우저에서 새 링크로 다시 시도해 줘.')}
 }
 const fingers=new Map(), heldKeys=new Set(),pad=$('pad')
 function movement(){
@@ -644,7 +824,7 @@ function release(e){if(fingers.delete(e.pointerId))movement()}
 pad.oncontextmenu=e=>e.preventDefault()
 pad.onpointerdown=e=>{
  const el=e.target.closest('[data-k]')
- if(!el||!started||reading()||e.button!==0)return
+ if(!el||paused||!started||reading()||e.button!==0)return
  e.preventDefault();el.setPointerCapture(e.pointerId)
  const k=el.dataset.k
  fingers.set(e.pointerId,k);movement()
@@ -679,7 +859,7 @@ function padView(){
 }
 
 function key(e,down){
-if(!started||reading()||(e.target.tagName==='INPUT'&&!e.target.readOnly)||e.ctrlKey||e.altKey||e.metaKey)return
+if(paused||!started||reading()||(e.target.tagName==='INPUT'&&!e.target.readOnly)||e.ctrlKey||e.altKey||e.metaKey)return
 let k={ArrowLeft:'l',ArrowRight:'r',KeyA:'l',KeyD:'r',ArrowUp:'j',KeyW:'j',Space:'k',KeyZ:'spin',KeyX:'roll',KeyC:'power'}[e.code]
 if(!k)return;e.preventDefault();if(e.repeat)return
 if(k==='r'||k==='l'){if(down)heldKeys.add(k);else heldKeys.delete(k);movement()}
@@ -692,8 +872,8 @@ let prev=performance.now()
 function frame(now){
 let dt=Math.min(.08,(now-prev)/1000);prev=now
 if(started){
-if(!me)while(dt>0&&!(role==='cpu'&&reading())){let d=Math.min(.008,dt);step(d);dt-=d}
-if(conn&&now-signal>(me?400:30)){signal=now;send(me?{move:buttons[1]}:{state:S});if(now-remote>20000)stop('상대 응답이 없어 연결을 종료했어.')}
+if(!me&&!paused)while(dt>0&&!(role==='cpu'&&reading())){let d=Math.min(.008,dt);step(d);dt-=d}
+if(net&&!paused&&now-signal>(me?350:routeName==='중계'?(S.phase==='live'?64:145):30)){signal=now;send(me?{move:{l:!!buttons[1].l,r:!!buttons[1].r}}:{state:S})}
 }
 draw();requestAnimationFrame(frame)}
 requestAnimationFrame(frame)
